@@ -1,0 +1,409 @@
+
+<!DOCTYPE html>
+<html lang="is">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jad Mar Hárstofa — Klipping í Garðabæ, opið alla daga</title>
+<meta name="description" content="Jad Mar Hárstofa í Iðnbúð 2, Garðabæ. Hæst metna stofan í bænum — 4,9★ á Google. Opið alla 7 daga vikunnar. Bókaðu tíma á Noona eða kíktu við.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Archivo:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --green-950:#0D211A;
+  --green-900:#122B22;
+  --green-800:#1A3A2D;
+  --green-700:#234A39;
+  --cream:#F6F1E6;
+  --cream-dim:#E9E1CF;
+  --ink:#1B2420;
+  --ink-soft:#46544D;
+  --red:#BE3A2B;
+  --red-dark:#A02F22;
+  --brass:#C9973F;
+  --pole-blue:#2E4E74;
+  --radius:14px;
+  --maxw:1040px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  font-family:'Archivo',system-ui,sans-serif;
+  background:var(--cream);
+  color:var(--ink);
+  font-size:17px;
+  line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+}
+
+/* ---------- Barber pole stripe (signature) ---------- */
+.pole{
+  height:10px;
+  background:repeating-linear-gradient(135deg,
+    var(--red) 0 14px,
+    var(--cream) 14px 28px,
+    var(--pole-blue) 28px 42px,
+    var(--cream) 42px 56px);
+  background-size:200% 100%;
+  animation:poleSpin 18s linear infinite;
+}
+@keyframes poleSpin{to{background-position:-79px 0}}
+
+/* ---------- Type helpers ---------- */
+.eyebrow{
+  font-size:12px;
+  font-weight:900;
+  letter-spacing:.18em;
+  text-transform:uppercase;
+}
+h1,h2{
+  font-family:'Alfa Slab One',serif;
+  font-weight:400;
+  line-height:1.02;
+  letter-spacing:.005em;
+}
+h2{font-size:clamp(1.9rem,5.4vw,3rem)}
+
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 22px}
+section{padding:72px 0}
+@media(min-width:760px){section{padding:104px 0}}
+
+/* ---------- Header ---------- */
+header{
+  position:absolute;top:10px;left:0;right:0;z-index:10;
+}
+.bar{
+  max-width:var(--maxw);margin:0 auto;padding:18px 22px;
+  display:flex;align-items:center;justify-content:space-between;
+}
+.wordmark{
+  font-family:'Alfa Slab One',serif;
+  color:var(--cream);
+  font-size:1.25rem;
+  text-decoration:none;
+  letter-spacing:.02em;
+}
+.wordmark span{color:var(--brass)}
+.bar .btn-sm{
+  font-size:14px;padding:10px 18px;
+}
+
+/* ---------- Buttons ---------- */
+.btn{
+  display:inline-block;
+  font-weight:700;
+  text-decoration:none;
+  border-radius:999px;
+  padding:16px 28px;
+  font-size:16px;
+  transition:transform .15s ease, background .15s ease, color .15s ease;
+}
+.btn:active{transform:scale(.97)}
+.btn-red{background:var(--red);color:var(--cream)}
+.btn-red:hover{background:var(--red-dark)}
+.btn-ghost{border:2px solid rgba(246,241,230,.45);color:var(--cream)}
+.btn-ghost:hover{border-color:var(--cream)}
+.btn-dark{background:var(--green-900);color:var(--cream)}
+.btn-dark:hover{background:var(--green-950)}
+:focus-visible{outline:3px solid var(--brass);outline-offset:3px;border-radius:6px}
+
+/* ---------- Hero ---------- */
+.hero{
+  background:var(--green-900);
+  color:var(--cream);
+  padding:130px 0 88px;
+  position:relative;
+  overflow:hidden;
+}
+.hero::after{
+  content:"";
+  position:absolute;inset:0;
+  background:radial-gradient(900px 420px at 85% -10%, rgba(201,151,63,.14), transparent 60%);
+  pointer-events:none;
+}
+.hero .wrap{position:relative;z-index:1}
+.hero .eyebrow{color:var(--brass);margin-bottom:20px}
+.hero h1{
+  font-size:clamp(2.7rem,11vw,5.6rem);
+  max-width:13ch;
+  margin-bottom:26px;
+}
+.hero h1 em{font-style:normal;color:var(--brass)}
+.stars-line{
+  display:flex;align-items:center;gap:10px;flex-wrap:wrap;
+  margin-bottom:34px;
+  color:var(--cream-dim);
+  font-weight:500;
+}
+.stars{color:var(--brass);letter-spacing:3px;font-size:1.05rem}
+.cta-row{display:flex;gap:14px;flex-wrap:wrap}
+
+/* ---------- Verðskrá ---------- */
+.price-head{display:flex;flex-direction:column;gap:10px;margin-bottom:44px}
+.price-head .eyebrow{color:var(--red)}
+.price-list{max-width:680px}
+.price-row{
+  display:flex;align-items:baseline;gap:12px;
+  padding:17px 0;
+}
+.price-row + .price-row{border-top:1px solid rgba(27,36,32,.08)}
+.p-name{font-weight:700;font-size:1.04rem}
+.p-sub{display:block;font-weight:400;font-size:.86rem;color:var(--ink-soft)}
+.p-dots{flex:1;border-bottom:2px dotted rgba(27,36,32,.3);transform:translateY(-5px)}
+.p-amt{font-weight:900;white-space:nowrap;font-variant-numeric:tabular-nums}
+.price-note{
+  margin-top:28px;color:var(--ink-soft);font-size:.95rem;
+  display:flex;align-items:center;gap:10px;
+}
+.price-note::before{
+  content:"";width:26px;height:4px;background:var(--red);border-radius:2px;flex:none;
+}
+
+/* ---------- Reviews ---------- */
+.reviews{background:var(--green-900);color:var(--cream)}
+.reviews .eyebrow{color:var(--brass);margin-bottom:10px}
+.score-line{
+  font-family:'Alfa Slab One',serif;
+  font-size:clamp(2rem,6vw,3rem);
+  margin-bottom:8px;
+}
+.score-line small{
+  font-family:'Archivo';font-weight:500;font-size:1rem;color:var(--cream-dim);
+}
+.review-grid{
+  display:grid;gap:18px;margin-top:40px;
+  grid-template-columns:1fr;
+}
+@media(min-width:760px){.review-grid{grid-template-columns:repeat(3,1fr)}}
+.review{
+  background:var(--green-800);
+  border-radius:var(--radius);
+  padding:26px 24px;
+  display:flex;flex-direction:column;gap:14px;
+}
+.review .stars{font-size:.9rem}
+.review p{color:var(--cream-dim);font-size:.97rem}
+.review cite{font-style:normal;font-size:.84rem;font-weight:700;color:var(--brass);margin-top:auto}
+
+/* ---------- Opnunartímar ---------- */
+.hours .eyebrow{color:var(--red)}
+.hours h2{margin:10px 0 14px}
+.hours-sub{color:var(--ink-soft);max-width:46ch;margin-bottom:42px}
+.day-grid{
+  display:grid;gap:10px;
+  grid-template-columns:repeat(auto-fit,minmax(118px,1fr));
+}
+.day{
+  background:#fff;
+  border:1px solid rgba(27,36,32,.1);
+  border-radius:var(--radius);
+  padding:18px 14px 16px;
+  text-align:center;
+}
+.day .d-name{
+  font-weight:900;font-size:.82rem;letter-spacing:.12em;text-transform:uppercase;
+  margin-bottom:6px;
+}
+.day .d-time{font-size:.98rem;font-weight:500;color:var(--ink-soft);font-variant-numeric:tabular-nums}
+.day .d-open{
+  display:inline-flex;align-items:center;gap:6px;
+  margin-top:12px;
+  font-size:.7rem;font-weight:900;letter-spacing:.14em;
+  color:#1E7A4C;
+}
+.day .d-open::before{
+  content:"";width:7px;height:7px;border-radius:50%;background:#1E7A4C;
+}
+.day.weekend{background:var(--green-900);border-color:var(--green-900)}
+.day.weekend .d-name{color:var(--cream)}
+.day.weekend .d-time{color:var(--cream-dim)}
+.day.weekend .d-open{color:var(--brass)}
+.day.weekend .d-open::before{background:var(--brass)}
+.hours-kicker{
+  margin-top:30px;
+  font-family:'Alfa Slab One',serif;
+  font-size:1.3rem;
+  color:var(--red);
+}
+
+/* ---------- Heimsókn ---------- */
+.visit{background:var(--green-950);color:var(--cream);text-align:center}
+.visit .eyebrow{color:var(--brass);margin-bottom:14px}
+.visit h2{max-width:18ch;margin:0 auto 18px}
+.visit p{color:var(--cream-dim);max-width:42ch;margin:0 auto 36px}
+.visit .cta-row{justify-content:center;margin-bottom:26px}
+.visit a.map-link{color:var(--brass);font-weight:700}
+
+/* ---------- Footer ---------- */
+footer{
+  background:var(--green-950);color:rgba(246,241,230,.55);
+  padding:26px 0 110px;
+  font-size:.88rem;
+  border-top:1px solid rgba(246,241,230,.1);
+}
+footer .wrap{display:flex;flex-wrap:wrap;gap:8px 26px;justify-content:space-between}
+@media(min-width:760px){footer{padding-bottom:34px}}
+
+/* ---------- Sticky mobile CTA ---------- */
+.sticky-cta{
+  position:fixed;bottom:0;left:0;right:0;z-index:50;
+  display:flex;gap:10px;
+  padding:12px 16px calc(12px + env(safe-area-inset-bottom));
+  background:rgba(246,241,230,.94);
+  backdrop-filter:blur(8px);
+  border-top:1px solid rgba(27,36,32,.12);
+}
+.sticky-cta .btn{flex:1;text-align:center;padding:14px 10px;font-size:15px}
+.sticky-cta .btn-ghost{border-color:var(--green-900);color:var(--green-900)}
+@media(min-width:760px){.sticky-cta{display:none}}
+
+/* ---------- Reveal ---------- */
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease}
+.reveal.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){
+  .pole{animation:none}
+  .reveal{opacity:1;transform:none;transition:none}
+  html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+
+<div class="pole" aria-hidden="true"></div>
+
+<header>
+  <div class="bar">
+    <a class="wordmark" href="#">JAD MAR<span>.</span></a>
+    <a class="btn btn-red btn-sm" href="https://noona.app/jadmar">Bóka tíma</a>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <p class="eyebrow">Hárstofa · Iðnbúð 2 · Garðabær</p>
+    <h1>Flott klipping.<br><em>Alla daga.</em></h1>
+    <div class="stars-line">
+      <span class="stars" aria-hidden="true">★★★★★</span>
+      <span><strong>4,9 af 5</strong> á Google · yfir 150 umsagnir</span>
+    </div>
+    <div class="cta-row">
+      <a class="btn btn-red" href="https://noona.app/jadmar">Bóka tíma á Noona</a>
+      <a class="btn btn-ghost" href="tel:+3547679443">Hringja: 767 9443</a>
+    </div>
+  </div>
+</section>
+
+<section class="prices" id="verdskra">
+  <div class="wrap">
+    <div class="price-head reveal">
+      <p class="eyebrow">Verðskrá</p>
+      <h2>Einfalt verð, ekkert vesen</h2>
+    </div>
+    <div class="price-list reveal">
+      <div class="price-row">
+        <span class="p-name">Herraklipping</span>
+        <span class="p-dots"></span>
+        <span class="p-amt">7.700 kr</span>
+      </div>
+      <div class="price-row">
+        <span class="p-name">Drengjaklipping <span class="p-sub">12 ára og yngri</span></span>
+        <span class="p-dots"></span>
+        <span class="p-amt">5.900 kr</span>
+      </div>
+      <div class="price-row">
+        <span class="p-name">Klipping + skeggsnyrting</span>
+        <span class="p-dots"></span>
+        <span class="p-amt">9.900 kr</span>
+      </div>
+      <div class="price-row">
+        <span class="p-name">Skeggsnyrting</span>
+        <span class="p-dots"></span>
+        <span class="p-amt">3.900 kr</span>
+      </div>
+      <div class="price-row">
+        <span class="p-name">Vélarklipping <span class="p-sub">ein lengd</span></span>
+        <span class="p-dots"></span>
+        <span class="p-amt">4.900 kr</span>
+      </div>
+    </div>
+    <p class="price-note reveal">Greitt á staðnum — kort eða reiðufé. Augabrúnir og andlitssnyrting í boði, spurðu á staðnum.</p>
+  </div>
+</section>
+
+<section class="reviews">
+  <div class="wrap">
+    <p class="eyebrow reveal">Umsagnir</p>
+    <p class="score-line reveal">4,9 / 5 <small>— hæst metna stofan í Garðabæ</small></p>
+    <div class="review-grid">
+      <article class="review reveal">
+        <span class="stars" aria-hidden="true">★★★★★</span>
+        <p>„Awesome service at a great price — really friendly staff, ready to help with anything hair, beard or eyebrow related."</p>
+        <cite>Google umsögn</cite>
+      </article>
+      <article class="review reveal">
+        <span class="stars" aria-hidden="true">★★★★★</span>
+        <p>„Fast and very well done! 🥇 Surprisingly skillful with the scissors."</p>
+        <cite>Google umsögn</cite>
+      </article>
+      <article class="review reveal">
+        <span class="stars" aria-hidden="true">★★★★★</span>
+        <p>„Clean place, professional barber and very friendly service. The haircut was exactly what I asked for."</p>
+        <cite>Google umsögn</cite>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="hours" id="opnunartimar">
+  <div class="wrap">
+    <p class="eyebrow reveal">Opnunartímar</p>
+    <h2 class="reveal">Opið alla 7 daga vikunnar</h2>
+    <p class="hours-sub reveal">Engin þörf á að bíða fram á virkan dag — við klippum líka um helgar, fram á kvöld.</p>
+    <div class="day-grid reveal">
+      <div class="day"><div class="d-name">Mán</div><div class="d-time">9–20</div><span class="d-open">Opið</span></div>
+      <div class="day"><div class="d-name">Þri</div><div class="d-time">9–20</div><span class="d-open">Opið</span></div>
+      <div class="day"><div class="d-name">Mið</div><div class="d-time">9–20</div><span class="d-open">Opið</span></div>
+      <div class="day"><div class="d-name">Fim</div><div class="d-time">9–20</div><span class="d-open">Opið</span></div>
+      <div class="day"><div class="d-name">Fös</div><div class="d-time">9–20</div><span class="d-open">Opið</span></div>
+      <div class="day weekend"><div class="d-name">Lau</div><div class="d-time">9–19</div><span class="d-open">Opið</span></div>
+      <div class="day weekend"><div class="d-name">Sun</div><div class="d-time">9–18</div><span class="d-open">Opið</span></div>
+    </div>
+    <p class="hours-kicker reveal">Já — líka á sunnudögum.</p>
+  </div>
+</section>
+
+<section class="visit">
+  <div class="wrap">
+    <p class="eyebrow reveal">Heimsókn</p>
+    <h2 class="reveal">Iðnbúð 2, 210 Garðabæ</h2>
+    <p class="reveal">Næg bílastæði beint fyrir utan. Bókaðu tíma á Noona eða kíktu bara við — við reynum alltaf að finna pláss fyrir þig.</p>
+    <div class="cta-row reveal">
+      <a class="btn btn-red" href="https://noona.app/jadmar">Bóka tíma á Noona</a>
+      <a class="btn btn-ghost" href="tel:+3547679443">Hringja: 767 9443</a>
+    </div>
+    <p class="reveal"><a class="map-link" href="https://www.google.com/maps/search/?api=1&query=Jad+Mar+H%C3%A1rstofa+I%C3%B0nb%C3%BA%C3%B0+2+Gar%C3%B0ab%C3%A6r">Opna í Google Maps →</a></p>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Jad Mar Hárstofa</span>
+    <span>Iðnbúð 2, 210 Garðabær · Sími 767 9443</span>
+  </div>
+</footer>
+
+<div class="sticky-cta">
+  <a class="btn btn-ghost" href="tel:+3547679443">Hringja</a>
+  <a class="btn btn-red" href="https://noona.app/jadmar">Bóka tíma</a>
+</div>
+
+<script>
+const io = new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target);} });
+},{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+</script>
+
+</body>
+</html>
